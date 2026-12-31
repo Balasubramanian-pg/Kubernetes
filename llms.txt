@@ -1,0 +1,219 @@
+# Kubernetes for Data Engineers
+
+> Free, open-source 8-week Kubernetes roadmap and reference repository by Balasubramanian PG containing 120 lesson guides (149 total Markdown files including index READMEs). Designed for Data Engineers, Analytics Engineers, and Platform Engineers covering Linux, Docker, Kubernetes core primitives, Python ETL batch jobs, Apache Spark on Kubernetes, Airflow integration (`KubernetesExecutor` & `KubernetesPodOperator`), RBAC, workload identity, Helm, Prometheus/Grafana observability, debugging (`CrashLoopBackOff`, `Pending`, `OOMKilled`), and an end-to-end lakehouse capstone.
+
+## Canonical Links
+- [Repository Home](https://github.com/Balasubramanian-pg/Kubernetes)
+- [README Index](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/README.md)
+
+## Major Sections
+- [00. Overview & Core Philosophy (3 guides)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/00-overview): Foundational framing: what Kubernetes replaces (and doesn't), the Week 2 minimum viable milestone, and the explicit skip list.
+- [Phase 1 — Linux, Docker & Networking (Week 1) (21 guides)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/01-linux-docker-networking): Linux processes, permissions, env vars, logs, Dockerfiles, multi-stage builds, networking basics, DNS, volumes, and container runtime debugging.
+- [Phase 2 — Kubernetes Core (Weeks 2–3) (34 guides)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/02-kubernetes-core): Cluster architecture, Pods, Deployments, ReplicaSets, Jobs, CronJobs, DaemonSets, StatefulSets, Services, DNS, Ingress, ConfigMaps, Secrets, requests/limits, probes, PVs/PVCs, and `kubectl` fluency.
+- [Phase 3 — Data Workloads on Kubernetes (Weeks 4–5) (20 guides)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/03-data-workloads-on-kubernetes): Containerized Python ETL batch jobs, Apache Spark on Kubernetes (`spark-submit`, driver/executors, dynamic allocation), and Airflow integration (`KubernetesExecutor`, `KubernetesPodOperator`, XComs).
+- [Phase 4 — Production Readiness (Weeks 6–7) (30 guides)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/04-production-readiness): Resource management (`OOMKilled`, CPU throttling, QoS classes), security (RBAC, ServiceAccounts, workload identity), probes, observability (Prometheus, Grafana, debugging `CrashLoopBackOff`/`Pending`), Helm charts, rolling updates, rollbacks, and job reliability/idempotency.
+- [Phase 5 — Capstone Project (Week 8) (12 guides)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/05-capstone): End-to-end mini lakehouse ingestion pipeline: source data, Dockerized Python ingestion, K8s `Job` or Spark application, Parquet/Delta object storage output, Airflow orchestration, data quality checks, failure handling, and monitoring.
+
+## Core Distinction
+Kubernetes is a container scheduler, resource manager, and service discovery layer. It does not replace Apache Spark's distributed execution model, Apache Airflow's workflow orchestration, or a lakehouse's storage and table formats.
+
+## Complete Guide Index
+
+### [00. Overview & Core Philosophy](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/00-overview)
+
+Foundational framing: what Kubernetes replaces (and doesn't), the Week 2 minimum viable milestone, and the explicit skip list.
+
+- [The one distinction that matters](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/00-overview/01-core-distinction.md)
+- [Minimum viable milestone (end of week 2)](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/00-overview/02-week-2-milestone.md)
+- [Explicitly skip (for now)](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/00-overview/03-skip-list.md)
+
+### [Phase 1 — Linux, Docker & Networking (Week 1)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/01-linux-docker-networking)
+
+Linux processes, permissions, env vars, logs, Dockerfiles, multi-stage builds, networking basics, DNS, volumes, and container runtime debugging.
+
+
+**[Linux](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/01-linux-docker-networking/01-linux)**
+- [Processes](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/01-linux/01-processes.md)
+- [Permissions](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/01-linux/02-permissions.md)
+- [Environment variables](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/01-linux/03-environment-variables.md)
+- [Files & directories](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/01-linux/04-files-directories.md)
+- [Shell commands & pipes](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/01-linux/05-shell-commands-pipes.md)
+- [Reading logs](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/01-linux/06-reading-logs.md)
+
+**[Containers](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/01-linux-docker-networking/02-containers)**
+- [Container vs VM](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/02-containers/01-container-vs-vm.md)
+- [Images vs containers](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/02-containers/02-images-vs-containers.md)
+- [Registries](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/02-containers/03-registries.md)
+- [Image layers & caching](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/02-containers/04-image-layers-caching.md)
+- [Dockerfiles](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/02-containers/05-dockerfiles.md)
+- [Multi-stage builds](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/02-containers/06-multi-stage-builds.md)
+- [.dockerignore](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/02-containers/07-dockerignore.md)
+
+**[Networking](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/01-linux-docker-networking/03-networking)**
+- [Ports & port mapping](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/03-networking/01-ports-port-mapping.md)
+- [DNS basics](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/03-networking/02-dns-basics.md)
+- [HTTP vs TCP/IP](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/03-networking/03-http-vs-tcp-ip.md)
+- [Container networking](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/03-networking/04-container-networking.md)
+
+**[Docker runtime](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/01-linux-docker-networking/04-docker-runtime)**
+- [Volumes](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/04-docker-runtime/01-volumes.md)
+- [Environment-based configuration](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/04-docker-runtime/02-environment-based-configuration.md)
+- [Inspecting a running container](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/04-docker-runtime/03-inspecting-a-running-container.md)
+- [Building, tagging, pushing an image](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/01-linux-docker-networking/04-docker-runtime/04-building-tagging-pushing-an-image.md)
+
+### [Phase 2 — Kubernetes Core (Weeks 2–3) *highest priority*](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/02-kubernetes-core)
+
+Cluster architecture, Pods, Deployments, ReplicaSets, Jobs, CronJobs, DaemonSets, StatefulSets, Services, DNS, Ingress, ConfigMaps, Secrets, requests/limits, probes, PVs/PVCs, and `kubectl` fluency.
+
+
+**[Cluster model](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/02-kubernetes-core/01-cluster-model)**
+- [Cluster, nodes, control plane](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/01-cluster-model/01-cluster-nodes-control-plane.md)
+- [Where workloads actually run](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/01-cluster-model/02-where-workloads-actually-run.md)
+- [Core components](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/01-cluster-model/03-core-components.md)
+- [kubectl context & config](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/01-cluster-model/04-kubectl-context-config.md)
+
+**[Workload primitives](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/02-kubernetes-core/02-workload-primitives)**
+- [Pods](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/02-workload-primitives/01-pods.md)
+- [Deployments](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/02-workload-primitives/02-deployments.md)
+- [ReplicaSets](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/02-workload-primitives/03-replicasets.md)
+- [Jobs](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/02-workload-primitives/04-jobs.md)
+- [CronJobs](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/02-workload-primitives/05-cronjobs.md)
+- [DaemonSets](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/02-workload-primitives/06-daemonsets.md)
+- [StatefulSets](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/02-workload-primitives/07-statefulsets.md)
+
+**[Networking](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/02-kubernetes-core/03-networking)**
+- [Services](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/03-networking/01-services.md)
+- [Service DNS](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/03-networking/02-service-dns.md)
+- [Ingress](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/03-networking/03-ingress.md)
+- [Port-forward for debugging](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/03-networking/04-port-forward-for-debugging.md)
+
+**[Configuration](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/02-kubernetes-core/04-configuration)**
+- [Namespaces](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/04-configuration/01-namespaces.md)
+- [ConfigMaps](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/04-configuration/02-configmaps.md)
+- [Secrets](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/04-configuration/03-secrets.md)
+- [Config as env vars vs files](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/04-configuration/04-config-as-env-vars-vs-files.md)
+
+**[Resources & health](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/02-kubernetes-core/05-resources-health)**
+- [Requests](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/05-resources-health/01-requests.md)
+- [Limits](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/05-resources-health/02-limits.md)
+- [Liveness probes](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/05-resources-health/03-liveness-probes.md)
+- [Readiness probes](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/05-resources-health/04-readiness-probes.md)
+- [Startup probes](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/05-resources-health/05-startup-probes.md)
+
+**[Storage](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/02-kubernetes-core/06-storage)**
+- [PersistentVolumes](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/06-storage/01-persistentvolumes.md)
+- [PersistentVolumeClaims](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/06-storage/02-persistentvolumeclaims.md)
+- [StorageClasses](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/06-storage/03-storageclasses.md)
+- [PVs vs object storage](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/06-storage/04-pvs-vs-object-storage.md)
+
+**[kubectl fluency](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/02-kubernetes-core/07-kubectl-fluency)**
+- [kubectl get, describe, logs, exec](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/07-kubectl-fluency/01-kubectl-get-describe-logs-exec.md)
+- [kubectl apply -f, delete](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/07-kubectl-fluency/02-kubectl-apply-f-delete.md)
+- [kubectl port-forward](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/07-kubectl-fluency/03-kubectl-port-forward.md)
+- [kubectl get events, kubectl explain](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/07-kubectl-fluency/04-kubectl-get-events-kubectl-explain.md)
+- [kubectl get pods -w](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/07-kubectl-fluency/05-kubectl-get-pods-w.md)
+- [Reading YAML manifests](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/02-kubernetes-core/07-kubectl-fluency/06-reading-yaml-manifests.md)
+
+### [Phase 3 — Data Workloads on Kubernetes (Weeks 4–5)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/03-data-workloads-on-kubernetes)
+
+Containerized Python ETL batch jobs, Apache Spark on Kubernetes (`spark-submit`, driver/executors, dynamic allocation), and Airflow integration (`KubernetesExecutor`, `KubernetesPodOperator`, XComs).
+
+
+**[Python ETL & batch](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/03-data-workloads-on-kubernetes/01-python-etl-batch)**
+- [Containerizing Reusable ETL Code](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/01-python-etl-batch/01-containerizing-reusable-etl-code.md)
+- [Passing Job Parameters](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/01-python-etl-batch/02-passing-job-parameters.md)
+- [Managing Python Dependencies in Images](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/01-python-etl-batch/03-managing-python-dependencies-in-images.md)
+- [Writing to Object Storage from a Pod](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/01-python-etl-batch/04-writing-to-object-storage-from-a-pod.md)
+- [Making Retries Idempotent](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/01-python-etl-batch/05-making-retries-idempotent.md)
+
+**[Apache Spark on Kubernetes](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes)**
+- [Spark Driver vs Executors](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes/01-spark-driver-vs-executors.md)
+- [Executor Pods](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes/02-executor-pods.md)
+- [Spark Submit on Kubernetes](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes/03-spark-submit-on-kubernetes.md)
+- [Cluster Mode vs Client Mode](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes/04-cluster-mode-vs-client-mode.md)
+- [Resource Allocation](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes/05-resource-allocation.md)
+- [Reading Driver Logs & Executor Logs](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes/06-reading-driver-logs-executor-logs.md)
+- [Service Account for the Driver](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes/07-service-account-for-the-driver.md)
+- [Dynamic Allocation](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes/08-dynamic-allocation.md)
+- [Where Spark Writes Output](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/02-apache-spark-on-kubernetes/09-where-spark-writes-output.md)
+
+**[Airflow integration](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/03-data-workloads-on-kubernetes/03-airflow-integration)**
+- [How Airflow Schedules Tasks](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/03-airflow-integration/01-how-airflow-schedules-tasks.md)
+- [KubernetesExecutor](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/03-airflow-integration/02-kubernetesexecutor.md)
+- [KubernetesPodOperator](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/03-airflow-integration/03-kubernetespodoperator.md)
+- [Task-Specific Resources](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/03-airflow-integration/04-task-specific-resources.md)
+- [Passing XComs & Parameters to Pods](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/03-airflow-integration/05-passing-xcoms-parameters-to-pods.md)
+- [Log Retrieval from Pod Logs](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/03-data-workloads-on-kubernetes/03-airflow-integration/06-log-retrieval-from-pod-logs.md)
+
+### [Phase 4 — Production Readiness (Weeks 6–7)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/04-production-readiness)
+
+Resource management (`OOMKilled`, CPU throttling, QoS classes), security (RBAC, ServiceAccounts, workload identity), probes, observability (Prometheus, Grafana, debugging `CrashLoopBackOff`/`Pending`), Helm charts, rolling updates, rollbacks, and job reliability/idempotency.
+
+
+**[Resource management](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/04-production-readiness/01-resource-management)**
+- [Requests vs limits in depth](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/01-resource-management/01-requests-vs-limits-in-depth.md)
+- [CPU throttling](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/01-resource-management/02-cpu-throttling.md)
+- [OOMKilled](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/01-resource-management/03-oomkilled.md)
+- [QoS classes](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/01-resource-management/04-qos-classes.md)
+
+**[Security](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/04-production-readiness/02-security)**
+- [RBAC](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/02-security/01-rbac.md)
+- [ServiceAccounts](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/02-security/02-serviceaccounts.md)
+- [Secrets best practices](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/02-security/03-secrets-best-practices.md)
+- [Least-privilege access](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/02-security/04-least-privilege-access.md)
+- [Workload identity](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/02-security/05-workload-identity.md)
+
+**[Storage & data access](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/04-production-readiness/03-storage-data-access)**
+- [Persistent storage](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/03-storage-data-access/01-persistent-storage.md)
+- [Object storage access from pods](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/03-storage-data-access/02-object-storage-access-from-pods.md)
+- [Workload identity vs static keys](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/03-storage-data-access/03-workload-identity-vs-static-keys.md)
+
+**[Health & reliability](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/04-production-readiness/04-health-reliability)**
+- [Probes deep dive](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/04-health-reliability/01-probes-deep-dive.md)
+- [Probe tuning](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/04-health-reliability/02-probe-tuning.md)
+
+**[Observability](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/04-production-readiness/05-observability)**
+- [Metrics](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/05-observability/01-metrics.md)
+- [Logs](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/05-observability/02-logs.md)
+- [Events](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/05-observability/03-events.md)
+- [Prometheus basics](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/05-observability/04-prometheus-basics.md)
+- [Grafana basics](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/05-observability/05-grafana-basics.md)
+- [Debugging a CrashLoopBackOff](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/05-observability/06-debugging-a-crashloopbackoff.md)
+- [Debugging a Pending pod](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/05-observability/07-debugging-a-pending-pod.md)
+- [Debugging an OOMKilled job](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/05-observability/08-debugging-an-oomkilled-job.md)
+
+**[Deployment & operations](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/04-production-readiness/06-deployment-operations)**
+- [Helm chart structure](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/06-deployment-operations/01-helm-chart-structure.md)
+- [Release configuration](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/06-deployment-operations/02-release-configuration.md)
+- [Rolling updates](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/06-deployment-operations/03-rolling-updates.md)
+- [Rollbacks](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/06-deployment-operations/04-rollbacks.md)
+
+**[Job reliability](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/04-production-readiness/07-job-reliability)**
+- [Retry policies](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/07-job-reliability/01-retry-policies.md)
+- [Idempotency patterns](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/07-job-reliability/02-idempotency-patterns.md)
+- [Failure recovery](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/07-job-reliability/03-failure-recovery.md)
+- [Job cleanup](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/04-production-readiness/07-job-reliability/04-job-cleanup.md)
+
+### [Phase 5 — Capstone Project (Week 8)](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/05-capstone)
+
+End-to-end mini lakehouse ingestion pipeline: source data, Dockerized Python ingestion, K8s `Job` or Spark application, Parquet/Delta object storage output, Airflow orchestration, data quality checks, failure handling, and monitoring.
+
+
+**[Pipeline layers](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/05-capstone/01-pipeline-layers)**
+- [Source data](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/01-pipeline-layers/01-source-data.md)
+- [Dockerized Python ingestion](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/01-pipeline-layers/02-dockerized-python-ingestion.md)
+- [Kubernetes Job or Spark application](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/01-pipeline-layers/03-kubernetes-job-or-spark-application.md)
+- [Object storage output](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/01-pipeline-layers/04-object-storage-output.md)
+- [Airflow orchestration](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/01-pipeline-layers/05-airflow-orchestration.md)
+- [Logs + monitoring](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/01-pipeline-layers/06-logs-monitoring.md)
+
+**[Deliverables](https://github.com/Balasubramanian-pg/Kubernetes/tree/main/05-capstone/02-deliverables)**
+- [Dockerfile + dependency definitions](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/02-deliverables/01-dockerfile-dependency-definitions.md)
+- [Kubernetes YAML manifests or Helm chart](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/02-deliverables/02-kubernetes-yaml-manifests-or-helm-chart.md)
+- [Batch pipeline with retries + parameterized runs](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/02-deliverables/03-batch-pipeline-with-retries-parameterized-runs.md)
+- [Data-quality checks](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/02-deliverables/04-data-quality-checks.md)
+- [Failure handling](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/02-deliverables/05-failure-handling.md)
+- [README](https://github.com/Balasubramanian-pg/Kubernetes/blob/main/05-capstone/02-deliverables/06-readme.md)
+
+## Citation
+Balasubramanian PG. Kubernetes for Data Engineers: 8-Week Roadmap, Spark/Airflow Workloads & Production Guides. GitHub. https://github.com/Balasubramanian-pg/Kubernetes
